@@ -1,0 +1,26 @@
+use strict;
+use warnings;
+use Test::More;
+use FindBin;
+use lib $FindBin::Bin;
+use PluginLib;
+use Plugins::TIDALConnect::Discovery;
+use IO::Socket::INET;
+use AnyEvent::DNS;
+
+my $d = Plugins::TIDALConnect::Discovery->new('127.0.0.1');
+$d->publish('aa:bb', 'Kitchen', 7654);
+my $sock = IO::Socket::INET->new(Proto=>'udp', LocalAddr=>'127.0.0.1', PeerAddr=>'127.0.0.1', PeerPort=>5353) or die $!;
+my $question = AnyEvent::DNS::dns_pack({id=>42,op=>'query',rc=>'noerror',qd=>[['_tidalconnect._tcp.local','ptr','in']]});
+$sock->send($question);
+my $cv = AE::cv;
+my $io = AE::io $sock, 0, sub { $sock->recv(my $buf, 9000); $cv->send(AnyEvent::DNS::dns_unpack($buf)) };
+my $deadline = AE::timer 3, 0, sub { $cv->send({}) };
+my $reply = $cv->recv;
+is $reply->{id}, 42, 'legacy unicast query receives matching response';
+my %rr = map { $_->[1] => $_ } @{$reply->{an} || []};
+is $rr{srv}[5], 7654, 'service resolves to player port';
+is $rr{a}[3], '127.0.0.1', 'host resolves to bound interface';
+is $rr{ptr}[3], $rr{srv}[0], 'browsed instance matches SRV';
+$d->withdraw('aa:bb');
+done_testing;

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<extension>
+	<id>FB344FBD-C146-4F86-9A2B-215C88ACFA9C</id>
+	<name>PLUGIN_TIDAL_CONNECT</name>
+	<module>Plugins::TIDALConnect::Plugin</module>
+	<version>0.1.0</version>
+	<description>PLUGIN_TIDAL_CONNECT_DESC</description>
+	<category>musicservices</category>
+	<defaultState>enabled</defaultState>
+	<optionsURL>plugins/TIDALConnect/settings/basic.html</optionsURL>
+	<type>2</type>
+	<targetApplication>
+		<id>SqueezeCenter</id>
+		<minVersion>8.0</minVersion>
+		<maxVersion>*</maxVersion>
+	</targetApplication>
+</extension>

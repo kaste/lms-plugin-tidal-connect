@@ -1,0 +1,47 @@
+PLUGIN_TIDAL_CONNECT
+	EN	TIDAL Connect
+
+PLUGIN_TIDAL_CONNECT_DESC
+	EN	Play from the TIDAL app on LMS players. Requires the TIDAL plugin and an authorized TIDAL Connect device certificate.
+
+PLUGIN_TIDAL_CONNECT_CERT
+	EN	Device certificate (PEM)
+
+PLUGIN_TIDAL_CONNECT_CERT_HELP
+	EN	Paste the TIDAL Connect certificate chain and its unencrypted private key, then Apply. Use a trusted connection to LMS. Leave blank to keep the installed certificate; it is never displayed here.
+
+PLUGIN_TIDAL_CONNECT_NO_PEM
+	EN	No certificate installed. Nothing is advertised.
+
+PLUGIN_TIDAL_CONNECT_READY
+	EN	Advertising players on the LAN.
+
+PLUGIN_TIDAL_CONNECT_IDLE
+	EN	Certificate loaded. Waiting for an enabled, connected player and a signed-in TIDAL account.
+
+PLUGIN_TIDAL_CONNECT_BAD_PEM
+	EN	The installed certificate could not be loaded. Replace it below.
+
+PLUGIN_TIDAL_CONNECT_NETWORK_ERROR
+	EN	Could not start all receivers. Check the LMS LAN address, TLS support and availability of UDP port 5353.
+
+PLUGIN_TIDAL_CONNECT_HTTP_DEBUG
+	EN	Turn off network.http debug logging before importing a private key. LMS debug logs can contain HTTP request bodies.
+
+PLUGIN_TIDAL_CONNECT_SAVE_ERROR
+	EN	Could not save these settings. Supply a matching PEM chain and unencrypted private key, or select Remove alone. Check that LMS can write its preferences directory.
+
+PLUGIN_TIDAL_CONNECT_REMOVE
+	EN	Remove the installed certificate and stop advertising all players
+
+PLUGIN_TIDAL_CONNECT_PLAYERS
+	EN	Players available to TIDAL Connect
+
+PLUGIN_TIDAL_CONNECT_HELP
+	EN	Players are enabled by default after you install the certificate. Playback uses the TIDAL account configured for the player in LMS.
+
+PLUGIN_TIDAL_CONNECT_NEEDS_TIDAL
+	EN	Enable the TIDAL plugin and sign in to at least one account.
+
+PLUGIN_TIDAL_CONNECT_NO_PLAYERS
+	EN	No players are connected.

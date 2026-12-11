@@ -1,0 +1,18 @@
+[% PROCESS settings/header.html %]
+[% WRAPPER setting title="PLUGIN_TIDAL_CONNECT_CERT" desc="PLUGIN_TIDAL_CONNECT_CERT_HELP" %]
+	<p><strong>[% receiverStatus | string %]</strong></p>
+	[% IF httpDebug %]
+		<p>[% "PLUGIN_TIDAL_CONNECT_HTTP_DEBUG" | string %]</p>
+	[% ELSE %]
+		<textarea name="devicePem" rows="5" cols="64" spellcheck="false" autocomplete="off" aria-label="PEM"></textarea>
+	[% END %]
+	[% IF hasPem %]<p><label><input type="checkbox" name="removePem" value="1" /> [% "PLUGIN_TIDAL_CONNECT_REMOVE" | string %]</label></p>[% END %]
+[% END %]
+[% WRAPPER setting title="PLUGIN_TIDAL_CONNECT_PLAYERS" desc="PLUGIN_TIDAL_CONNECT_HELP" %]
+	[% UNLESS usable %]<p>[% "PLUGIN_TIDAL_CONNECT_NEEDS_TIDAL" | string %]</p>[% END %]
+	[% FOREACH p IN players %]
+		<label><input type="checkbox" name="enabled_[% p.id | html %]" value="1" [% IF p.enabled %]checked[% END %] /> [% p.name | html %]</label><br />
+	[% END %]
+	[% UNLESS players.size %][% "PLUGIN_TIDAL_CONNECT_NO_PLAYERS" | string %][% END %]
+[% END %]
+[% PROCESS settings/footer.html %]
