@@ -19,9 +19,9 @@ You need the regular **TIDAL** plugin signed in and able to play a track, plus a
 
 ## How it works
 
-Everything runs inside LMS in Perl. No companion service, Python, Avahi, client ID, or address configuration. The plugin binds receivers on LMS's advertised IPv4 LAN interface. Discovery uses UDP 5353; each player has a separate TLS port. Use only on a trusted LAN: the certificate identifies the receiver to the app, not the phone's user to LMS.
+Everything runs inside LMS in Perl. The plugin binds receivers on LMS's advertised IPv4 LAN interface. Discovery uses UDP 5353; each player has a separate TLS port. Use only on a trusted LAN: the certificate identifies the receiver to the app, not the phone's user to LMS.
 
-The certificate is not supplied. A TIDAL login or self-signed certificate is not a substitute. Import over a trusted connection; the settings page disables the PEM field when LMS HTTP debug logging is enabled. The PEM is saved separately from plugin preferences in the LMS prefs directory (owner-only on Unix). Blank means keep; Remove and Apply deletes it. A bad replacement leaves the previous certificate intact.
+The certificate is not supplied.
 
 ## Installing a development copy
 
