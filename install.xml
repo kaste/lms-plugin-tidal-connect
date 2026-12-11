@@ -5,6 +5,7 @@
 	<module>Plugins::TIDALConnect::Plugin</module>
 	<version>0.1.0</version>
 	<description>PLUGIN_TIDAL_CONNECT_DESC</description>
+	<creator>herr kaste</creator>
 	<category>musicservices</category>
 	<defaultState>enabled</defaultState>
 	<optionsURL>plugins/TIDALConnect/settings/basic.html</optionsURL>
