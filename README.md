@@ -17,8 +17,6 @@ You need the regular **TIDAL** plugin signed in and able to play a track, plus a
 4. Open **Manage Plugins → TIDAL Connect → Settings**, paste the PEM (certificate chain and matching unencrypted private key), and click **Apply**. Connected players are enabled by default; uncheck any you don't want advertised.
 5. On the same LAN, open the TIDAL app's output picker and select your player.
 
-The repository install requires a published release. Before the first release, use the [development install](#installing-a-development-copy) instead.
-
 ## How it works
 
 Everything runs inside LMS in Perl. No companion service, Python, Avahi, client ID, or address configuration. The plugin binds receivers on LMS's advertised IPv4 LAN interface. Discovery uses UDP 5353; each player has a separate TLS port. Use only on a trusted LAN: the certificate identifies the receiver to the app, not the phone's user to LMS.
@@ -36,9 +34,3 @@ Casting replaces the player's playlist. LMS streams the tracks with the account 
 One connected controller per player. Queues currently cover one window (up to 20 items either side); window extension, later cloud queue edits, dynamic shuffle/repeat, video, and cloud token renewal are not implemented. This is an independent implementation, not a certified integration. Interoperability with the production TIDAL app still needs testing with an authorized device certificate.
 
 Wire reference: [tidal-connect-ng](https://github.com/resurekto/tidal-connect-ng/tree/5362681) (0BSD).
-
-## Releasing
-
-Set the version in `install.xml`, commit, and push a tag with that exact version (for example, `0.1.0`). Alternatively, run **Actions → Publish → Run workflow** on the release commit's branch. The workflow publishes `TIDALConnect.zip` as a GitHub release asset, then updates `repo/repo.xml` on the default branch with the download URL and the ZIP's SHA-1, which LMS checks before installing.
-
-To inspect the package locally without publishing: `sh repo/package.sh /tmp/TIDALConnect.zip` (packages the committed files from `HEAD`).
