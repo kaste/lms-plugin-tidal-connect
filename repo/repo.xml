@@ -7,7 +7,7 @@
       <category>musicservices</category>
       <desc lang="EN">Play from the TIDAL app on LMS players. Requires the TIDAL plugin and an authorized TIDAL Connect device certificate.</desc>
       <url>https://github.com/kaste/lms-plugin-tidal-connect/releases/download/0.1.0/TIDALConnect.zip</url>
-      <sha>e493a9384bfba96974586b0c628c9fb07f623238</sha>
+      <sha>4228d5fcb2bd02c4f5cdd26834882b20172db113</sha>
       <creator>herr kaste</creator>
     </plugin>
   </plugins>
